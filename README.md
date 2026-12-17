@@ -4,12 +4,12 @@
 
 Install conda environment as follows (there also exists an environment.yml but it contains more packages than necessary)
 ```bash
-conda create --name robust python=3.7
+conda create --name robust python=3.12
 conda activate robust
 conda install numpy matplotlib pandas networkx pip jupyter
 pip install pcst_fast
 ```
-Note that Python 3.7 is a hard requirement!
+Python 3.8 or newer is required. We recommend Python 3.8 to 3.12, because `pcst_fast` has to be compiled from source on newer versions.
 
 ## with pip
 

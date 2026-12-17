@@ -2,27 +2,33 @@ name: Publish to PyPi
 on:
   release:
     types: [published]
+  workflow_dispatch:
 jobs:
   build-n-publish:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v3
-        name: Checkout source code repository
-      
-      - name: Set up Python 3.8
-        uses: actions/setup-python@v1
-      
-      - name: Install python dependencies
-        run: |
-          python -m pip install --upgrade pip setuptools wheel build
-          pip install .
+      - name: Checkout source code repository
+        uses: actions/checkout@v7
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v7
+        with:
+          # newest version for which pcst_fast ships wheels
+          python-version: "3.12"
 
       - name: Build the distribution
-        run: python setup.py sdist bdist_wheel
+        run: |
+          python -m pip install --upgrade pip build
+          python -m build
+
+      - name: Check that the built wheel installs and starts
+        run: |
+          pip install dist/*.whl
+          robust-bias-aware --help
 
       - name: Publish robust-bias-aware to PyPi
-        if: github.repository == 'bionetslab/robust-bias-aware_pip_package'
+        if: github.repository == 'bionetslab/robust_bias_aware_pip_package'
         uses: pypa/gh-action-pypi-publish@release/v1
         with:
           password: ${{ secrets.PYPI_API_TOKEN }}
