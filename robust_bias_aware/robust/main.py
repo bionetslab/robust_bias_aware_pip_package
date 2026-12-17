@@ -7,13 +7,9 @@ import pandas as pd
 import os
 
 def get_path():
-    data_directory = "./robust_bias_aware"
-    if os.path.isdir(data_directory):
-        # package mode
-        return data_directory
-    else:
-        # local mode
-        return "./"
+    current_directory = os.path.dirname(os.path.abspath(__file__))
+    directory_above = os.path.dirname(current_directory)
+    return directory_above
 
 def run(seeds, network='BioGRID', namespace='GENE_SYMBOL', alpha=0.25, beta=0.9, n=30, tau=0.1, study_bias_scores=None, gamma=1.0, outfile=None):
     is_graphml=0

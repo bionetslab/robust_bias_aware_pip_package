@@ -1,4 +1,9 @@
-import robust
+try:
+    # installed package (pip/conda)
+    from . import robust
+except ImportError:
+    # run as a script from the robust_bias_aware folder, as described in the README
+    import robust
 import argparse
 
 def robust_bias_aware():
